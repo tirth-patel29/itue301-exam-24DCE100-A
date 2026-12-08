@@ -53,6 +53,22 @@ async function ensureSeedData() {
     });
     console.log(`[SEED] Created agent user (${agentEmail} / ${agentPasswordPlain})`);
   }
+
+  const adminEmail = 'admin@swiftparcel.in';
+  const adminPasswordPlain = 'Admin@123';
+  const existingAdmin = await Customer.findOne({ email: adminEmail });
+
+  if (!existingAdmin) {
+    const hashedPassword = await bcrypt.hash(adminPasswordPlain, 10);
+    await Customer.create({
+      name: 'System Admin',
+      email: adminEmail,
+      password: hashedPassword,
+      phone: '9999999999',
+      role: 'admin',
+    });
+    console.log(`[SEED] Created admin user (${adminEmail} / ${adminPasswordPlain})`);
+  }
 }
 
 module.exports = ensureSeedData;

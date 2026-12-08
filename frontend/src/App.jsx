@@ -6,8 +6,9 @@ import LoginPage from './pages/LoginPage';
 import BookParcelPage from './pages/BookParcelPage';
 import MyParcelsPage from './pages/MyParcelsPage';
 
-// Lazy-load AgentPanel so it produces a separate JS chunk downloaded only on /agent
+// Lazy-load AgentPanel and AdminPanel so they produce separate JS chunks
 const AgentPanel = React.lazy(() => import('./pages/AgentPanel'));
+const AdminPanel = React.lazy(() => import('./pages/AdminPanel'));
 
 export default function App() {
   return (
@@ -38,6 +39,16 @@ export default function App() {
               <ProtectedRoute>
                 <Suspense fallback={<p>Loading agent tools…</p>}>
                   <AgentPanel />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <Suspense fallback={<p>Loading admin panel…</p>}>
+                  <AdminPanel />
                 </Suspense>
               </ProtectedRoute>
             }

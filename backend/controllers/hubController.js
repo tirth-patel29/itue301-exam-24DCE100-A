@@ -62,4 +62,23 @@ async function toggleHubStatus(req, res, next) {
   }
 }
 
-module.exports = { getHubs, toggleHubStatus };
+/**
+ * POST /api/v1/hubs
+ * Admin-only endpoint to create a new hub and invalidate cache.
+ */
+async function createHub(req, res, next) {
+  try {
+    const { name, city, pincode, isOperational = true } = req.body;
+    const hub = await Hub.create({ name, city, pincode, isOperational });
+    hubCache.del(HUBS_CACHE_KEY);
+
+    return res.status(201).json({
+      success: true,
+      hub,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+module.exports = { getHubs, toggleHubStatus, createHub };

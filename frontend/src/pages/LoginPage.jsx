@@ -18,7 +18,8 @@ export default function LoginPage() {
   const [successMsg, setSuccessMsg] = useState('');
 
   if (token) {
-    return <Navigate to={role === 'agent' ? '/agent' : '/my-parcels'} replace />;
+    const target = role === 'admin' ? '/admin' : role === 'agent' ? '/agent' : '/my-parcels';
+    return <Navigate to={target} replace />;
   }
 
   async function handleSubmit(e) {
@@ -56,7 +57,13 @@ export default function LoginPage() {
         }
 
         login(data.customer, data.token);
-        navigate(data.customer.role === 'agent' ? '/agent' : '/my-parcels');
+        const target =
+          data.customer.role === 'admin'
+            ? '/admin'
+            : data.customer.role === 'agent'
+              ? '/agent'
+              : '/my-parcels';
+        navigate(target);
       }
     } catch (err) {
       setError(err.message);

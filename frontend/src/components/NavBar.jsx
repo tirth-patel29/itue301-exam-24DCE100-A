@@ -15,7 +15,10 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="brand">
+        <Link
+          to={token ? (role === 'admin' ? '/admin' : role === 'agent' ? '/agent' : '/my-parcels') : '/'}
+          className="brand"
+        >
           <span>SwiftParcel</span>
           <span className="brand-badge">Courier</span>
         </Link>
@@ -53,6 +56,15 @@ export default function NavBar() {
                   className={`nav-link ${location.pathname === '/agent' ? 'active' : ''}`}
                 >
                   Agent Panel
+                </Link>
+              )}
+
+              {role === 'admin' && (
+                <Link
+                  to="/admin"
+                  className={`nav-link ${location.pathname === '/admin' ? 'active' : ''}`}
+                >
+                  Admin Panel
                 </Link>
               )}
 

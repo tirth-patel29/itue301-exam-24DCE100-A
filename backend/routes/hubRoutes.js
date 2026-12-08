@@ -1,11 +1,12 @@
 const express = require('express');
-const { getHubs, toggleHubStatus } = require('../controllers/hubController');
+const { getHubs, toggleHubStatus, createHub } = require('../controllers/hubController');
 const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
 
 const router = express.Router();
 
 router.get('/', getHubs);
-router.patch('/:id', authGuard, authorize('agent'), toggleHubStatus);
+router.post('/', authGuard, authorize('admin'), createHub);
+router.patch('/:id', authGuard, authorize('agent', 'admin'), toggleHubStatus);
 
 module.exports = router;
