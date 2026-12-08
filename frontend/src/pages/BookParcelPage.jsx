@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { calculateCharge } from '../utils/charge';
 
 import { API_URL } from '../utils/api';
 
 export default function BookParcelPage() {
-  const { token } = useAuth();
+  const { token, role } = useAuth();
+
+  if (role === 'admin') {
+    return <Navigate to="/admin" replace />;
+  }
+  if (role === 'agent') {
+    return <Navigate to="/agent" replace />;
+  }
 
   const [hubs, setHubs] = useState([]);
   const [hubsLoading, setHubsLoading] = useState(true);
