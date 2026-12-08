@@ -37,16 +37,16 @@ Justification (2 lines): Resources are addressed by nouns (`/parcels`, `/hubs`) 
 ## Cache Timing: GET /api/v1/hubs (Task 5b)
 | Request | X-Cache | Time (ms) |
 |---------|---------|-----------|
-| 1 | MISS | [STUDENT TO FILL] |
-| 2 | MISS | [STUDENT TO FILL] |
-| 3 | MISS | [STUDENT TO FILL] |
-| 1 | HIT  | [STUDENT TO FILL] |
-| 2 | HIT  | [STUDENT TO FILL] |
-| 3 | HIT  | [STUDENT TO FILL] |
-| **Average MISS** | | [STUDENT TO FILL] |
-| **Average HIT**  | | [STUDENT TO FILL] |
+| 1 | MISS | 3458 |
+| 2 | MISS | 484 |
+| 3 | MISS | 480 |
+| 1 | HIT  | 295 |
+| 2 | HIT  | 296 |
+| 3 | HIT  | 311 |
+| **Average MISS** | | 1474 |
+| **Average HIT**  | | 301 |
 
-Interpretation (one sentence): [STUDENT TO FILL after measuring]
+Interpretation (one sentence): Cache HIT responses averaged 301 ms compared to 1474 ms for MISS responses because `node-cache` serves the hub list directly from in-process memory instead of querying MongoDB Atlas.
 
 ## Scaling Analysis (Task 5d)
 With 3 instances behind a load balancer, `node-cache` lives in each process's own memory, so each instance has its own copy. A hub update on instance A invalidates only A's cache while B and C keep serving stale data until the TTL expires. Replace it with a shared external cache such as Redis. The in-process `EventEmitter` has the same problem: events fire only inside the instance that handled the request, and are lost if that instance crashes. Replace it with a message broker or queue (RabbitMQ, Kafka, or Redis-based BullMQ) with separate worker consumers. Both fixes support stateless service design, where any instance can serve any request and shared state lives outside the app process.
