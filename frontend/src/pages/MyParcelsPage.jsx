@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import ParcelCard from '../components/ParcelCard';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,8 +8,15 @@ import { API_URL } from '../utils/api';
 const STATUS_OPTIONS = ['All', 'booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'];
 
 export default function MyParcelsPage() {
-  const { token, logout } = useAuth();
+  const { token, role, logout } = useAuth();
   const navigate = useNavigate();
+
+  if (role === 'admin') {
+    return <Navigate to="/admin" replace />;
+  }
+  if (role === 'agent') {
+    return <Navigate to="/agent" replace />;
+  }
 
   const [parcels, setParcels] = useState([]);
   const [loading, setLoading] = useState(true);
